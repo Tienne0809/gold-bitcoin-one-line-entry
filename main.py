@@ -7,10 +7,17 @@ no input: the line is the entry, composed for this competition.
 
 import os
 
-ENTRY = (
-    "Gold, down a third from its peak: central banks bought 675t in nine "
-    "months, a floor Bitcoin's ETF flight can't match, despite zero yield."
-)
+def assemble(*parts):
+    """Join the named entry parts into the single entry line."""
+    return "".join(parts)
+
+
+SUBJECT = "Gold, down a third from its peak: "
+FLOOR = "central banks bought 675t in nine months, a floor "
+RIVAL = "Bitcoin's ETF flight can't match, "
+TAIL = "despite zero yield."
+
+ENTRY = assemble(SUBJECT, FLOOR, RIVAL, TAIL)
 
 
 def main() -> None:
